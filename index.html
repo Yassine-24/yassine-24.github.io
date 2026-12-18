@@ -379,6 +379,28 @@
       .project-body { padding: 1rem 1.05rem 1.1rem; }
       .project-body .meta { margin-bottom: 0.4rem; }
 
+      /* A quieter, more consistent visual rhythm across the portfolio. */
+      body { background: #f8fafb; color: #1d2b34; font-size: 16px; }
+      .wrap { width: min(calc(100% - 48px), 1000px); }
+      header { padding-top: 1.4rem; }
+      .nav { justify-content: flex-start; gap: 1.35rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+      .nav a { font-weight: 600; }
+      .hero { align-items: center; padding: 3rem 0 2rem; gap: 3rem; }
+      .hero h1 { font-size: clamp(2.5rem, 5vw, 3.8rem); }
+      .hero p { max-width: 650px; }
+      .portrait { border: 0; border-radius: 18px; }
+      .facts { max-width: none; margin: 1rem 0 3.5rem; gap: .75rem; }
+      .fact { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+      .section { padding: 3rem 0; }
+      .section h2 { font-size: 1.65rem; }
+      .section-intro { margin-top: -.25rem; }
+      .experience-card, .achievement, .project-card { border-radius: 12px; }
+      .experience-card, .achievement { padding: 1.25rem; }
+      .project-body { padding: 1.5rem; }
+      .project-media { min-height: 260px; background: #e9eff1; }
+      .project-media img, .project-media video { display: block; width: 100%; height: 100%; max-height: 440px; object-fit: contain; }
+      .project-media video { background: #17232a; }
+
       .skills {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -424,6 +446,11 @@
           flex-wrap: wrap;
           gap: 0.35rem 0.85rem;
         }
+        .hero { padding: 2rem 0 1rem; gap: .5rem; }
+        .facts { gap: .4rem; margin-bottom: 2rem; }
+        .fact { padding: .8rem .2rem; }
+        .section { padding: 2.25rem 0; }
+        .project-media { min-height: 0; }
         .nav a { font-size: 0.78rem; }
 
         main { padding-top: 0.35rem; }
@@ -640,7 +667,7 @@
 
       <section class="section" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected projects</h2>
-        <p class="section-intro">A social sports prediction platform built to make following games more interactive.</p>
+        <p class="section-intro">Software, engineering, and hands-on STEM projects.</p>
         <div class="projects">
           <article class="project-card">
             <div class="project-image" aria-hidden="true">
@@ -655,6 +682,31 @@
               <a class="project-link" href="https://tailtyme.com" target="_blank" rel="noreferrer">Visit TailTyme ↗</a>
               <details><summary>How it works</summary><p>Built with React, FastAPI, and PostgreSQL. Integrated live sports data through scheduled background synchronization, with Celery and Redis for asynchronous tasks. Added cursor-based pagination, database indexing, and server-side aggregation to support efficient feeds.</p></details>
               <div class="tags"><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span><span>GitHub OAuth</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-media">
+              <img src="assets/competition-photo.jpg" alt="The Cosmic Zoom team standing beside their astronomy education project poster" loading="lazy" width="1600" height="1200" />
+            </div>
+            <div class="project-body">
+              <p class="meta">STEM education · Competition winner</p>
+              <h3>Cosmic Zoom: An Astronomical Journey</h3>
+              <p>A team project that brought astronomy to life through interactive demonstrations and hands-on activities. We won the competition with an immersive learning experience exploring the Moon, the scale of the solar system, and galaxy formation.</p>
+              <div class="tags"><span>Astronomy</span><span>STEM education</span><span>Teamwork</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="project-media">
+              <video controls muted playsinline preload="metadata" aria-label="Silent video of a robot on a duck-themed competition course">
+                <source src="assets/competition-small.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            </div>
+            <div class="project-body">
+              <p class="meta">Robotics · Competition winner</p>
+              <h3>Robotics competition</h3>
+              <p>A robotics project built for a duck-themed course with a winding track and obstacles. We won the competition; the video shows the robot on the course.</p>
+              <div class="tags"><span>Robotics</span><span>Engineering</span><span>Problem-solving</span></div>
             </div>
           </article>
         </div>
@@ -690,3 +742,4 @@
     </footer>
   </body>
 </html>
+
