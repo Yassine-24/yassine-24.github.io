@@ -68,15 +68,22 @@
       .section-intro { max-width: 680px; margin: .75rem 0 1.8rem; color: var(--muted); }
       .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
       .project-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+      .featured-project { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
       .project-visual { display: flex; width: 100%; aspect-ratio: 16 / 9; align-items: center; justify-content: center; overflow: hidden; }
+      .featured-project .project-visual { min-height: 320px; aspect-ratio: auto; }
+      .featured-project .project-body { display: flex; flex-direction: column; justify-content: center; padding: clamp(1.6rem, 4vw, 3rem); }
+      .featured-project .project-body h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+      .featured-project .project-body > p:not(.project-meta) { font-size: 1rem; }
       .project-visual img, .project-visual video { display: block; width: 100%; height: 100%; object-fit: cover; }
       .project-visual video { background: #162a2d; object-fit: contain; }
       .art-tailtyme { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .65rem; padding: 1.6rem; color: #eff7f2; background: var(--dark-surface); }
       .art-overline { color: #b9d7c9; font-size: .7rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
       .art-word { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 750; line-height: .95; letter-spacing: -.07em; }
       .art-caption { color: #d4e4dc; font-size: .88rem; }
-      .art-steady { position: relative; padding: 1.4rem; color: var(--ink); background: #e3eee7; }
-      .art-steady svg { width: min(100%, 390px); height: auto; }
+      .art-steady { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .65rem; padding: clamp(1.6rem, 4vw, 3rem); color: var(--ink); background: #e3eee7; }
+      .art-steady .art-overline { color: #315b4b; }
+      .art-steady .art-word { color: #163b32; }
+      .art-steady .art-caption { color: #3f5f52; }
       .project-body { padding: 1.35rem 1.45rem 1.5rem; }
       .project-meta { margin-bottom: .55rem; color: #53676a; font-size: .68rem; letter-spacing: .09em; }
       .project-body h3 { margin-bottom: .55rem; font-size: 1.35rem; line-height: 1.25; letter-spacing: -.035em; }
@@ -123,6 +130,9 @@
         .section { padding: 3.5rem 0; }
         .section-heading { align-items: flex-start; flex-direction: column; }
         .project-grid, .experience-list, .education-grid, .skills { grid-template-columns: 1fr; }
+        .featured-project { grid-template-columns: 1fr; }
+        .featured-project .project-visual { min-height: 0; aspect-ratio: 16 / 9; }
+        .featured-project .project-body { padding: 1.35rem 1.45rem 1.5rem; }
         .skill-row { grid-template-columns: 125px minmax(0, 1fr); }
         .contact-panel { align-items: flex-start; flex-direction: column; padding: 1.35rem; }
         footer { flex-wrap: wrap; }
@@ -153,8 +163,9 @@
         <div class="hero-copy">
           <p class="eyebrow">Computer Engineering · UCF</p>
           <h1 id="page-title">Yassine El Shamy</h1>
-          <p class="hero-lead">I build software and hardware that connect thoughtful engineering with everyday use.</p>
-          <p>I’m a Computer Engineering student at UCF and a Burnett Honors College member. My work spans full-stack product engineering, desktop accessibility tools, hands-on robotics, and community STEM education.</p>
+          <p class="hero-lead">I build software and hardware with a focus on useful products and assistive technology.</p>
+          <p>I’m a Computer Engineering student at UCF and a Burnett Honors College member. My current projects are Steady, a desktop pointer-assistance tool, and TailTyme, a social sports platform for web and iOS.</p>
+          <p>I’m also exploring ESP32-based hardware and assistive robotics, with future bionic arm and hand builds among the project directions I’m considering. My earlier work includes robotics, STEM education, and community technology programs.</p>
           <div class="hero-actions">
             <a class="button" href="#work">Explore selected work</a>
             <a class="button button-secondary" href="mailto:yassinesherifshamy@gmail.com">Get in touch</a>
@@ -182,6 +193,22 @@
           </div>
         </div>
         <div class="project-grid">
+          <article class="project-card featured-project" id="steady">
+            <div class="project-visual art-steady" aria-hidden="true">
+              <span class="art-overline">Desktop pointer assistance · 0.1 preview</span>
+              <strong class="art-word">Steady</strong>
+              <span class="art-caption">C++20 · Qt 6 · QML</span>
+            </div>
+            <div class="project-body">
+              <p class="project-meta">Current project · 2026–present</p>
+              <h3>Steady</h3>
+              <p>A local-first pointer-assistance app for mouse and trackpad users. The working 0.1 preview combines adaptive smoothing, click and double-click protection, on-demand drag assistance, quick and full calibration, saved profiles, and an interactive A/B comparison lab.</p>
+              <p>I’m building Steady in C++20 with Qt 6 and QML, focusing on practical control and clear feedback for people who need steadier pointer input.</p>
+              <div class="project-links"><a href="https://github.com/Yassine-24/steady" target="_blank" rel="noopener noreferrer">Source repository ↗</a></div>
+              <div class="tags"><span>C++20</span><span>Qt 6</span><span>QML</span><span>Accessibility</span></div>
+            </div>
+          </article>
+
           <article class="project-card" id="tailtyme">
             <div class="project-visual art-tailtyme" aria-hidden="true">
               <span class="art-overline">Web + iOS · since 2024</span>
@@ -191,35 +218,13 @@
             <div class="project-body">
               <p class="project-meta">Founder &amp; developer · 2024–present</p>
               <h3>TailTyme</h3>
-              <p>A social sports prediction platform for web and iOS. I build across the product, from React interfaces and FastAPI services to Postgres-backed feeds shaped by pagination, indexing, and server-side aggregation.</p>
+              <p>A social sports prediction platform where people make picks, share them, and follow friends. I build across its React and FastAPI web product, Postgres-backed feeds, and SwiftUI iOS app, with recent work on feed performance and cross-platform flows.</p>
               <div class="project-links">
                 <a href="https://tailtyme.com" target="_blank" rel="noopener noreferrer">Visit TailTyme ↗</a>
                 <a href="https://github.com/Yassine-24/tailtyme-fullstack" target="_blank" rel="noopener noreferrer">Web repository ↗</a>
                 <a href="https://github.com/Yassine-24/tailtyme-ios" target="_blank" rel="noopener noreferrer">iOS repository ↗</a>
               </div>
               <div class="tags"><span>React</span><span>FastAPI</span><span>PostgreSQL</span><span>SwiftUI</span></div>
-            </div>
-          </article>
-
-          <article class="project-card" id="steady">
-            <div class="project-visual art-steady" aria-hidden="true">
-              <svg viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M20 167C79 167 87 54 147 54C197 54 211 165 265 165C322 165 327 83 420 83" stroke="#79978A" stroke-width="3" stroke-dasharray="7 8" />
-                <path d="M20 167C105 167 135 140 205 126C277 112 329 83 420 83" stroke="#17634F" stroke-width="5" stroke-linecap="round" />
-                <circle cx="20" cy="167" r="7" fill="#17634F" />
-                <circle cx="420" cy="83" r="8" fill="#17634F" />
-                <rect x="312" y="22" width="98" height="31" rx="4" fill="#FFFFFF" stroke="#CADBD0" />
-                <text x="328" y="42" fill="#24483F" font-family="system-ui, sans-serif" font-size="13" font-weight="650">Steady · 0.1</text>
-                <text x="21" y="204" fill="#49655A" font-family="system-ui, sans-serif" font-size="12">INPUT</text>
-                <text x="373" y="114" fill="#49655A" font-family="system-ui, sans-serif" font-size="12">POINTER</text>
-              </svg>
-            </div>
-            <div class="project-body">
-              <p class="project-meta">Assistive desktop software · 2026–present</p>
-              <h3>Steady</h3>
-              <p>A local-first pointer-assistance prototype for mouse and trackpad users. Its working 0.1 preview includes adaptive smoothing, click and drag assistance, calibration, and an interactive A/B comparison.</p>
-              <div class="project-links"><a href="https://github.com/Yassine-24/steady" target="_blank" rel="noopener noreferrer">Source repository ↗</a></div>
-              <div class="tags"><span>C++20</span><span>Qt 6</span><span>QML</span><span>Accessibility</span></div>
             </div>
           </article>
 
